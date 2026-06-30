@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="beach-decoration palm-left">🌴</div>
+  <div class="beach-decoration palm-right">🌴</div>
+
+  <header class="app-header">
+    <p class="header-badge">Summer Theme Study App</p>
+    <h1>🌴 Summer Study Planner 🍉</h1>
+    <p>시원한 여름 분위기에서 공부 시간과 학습 기록을 관리해 보세요.</p>
+  </header>
+
+  <main class="app-container">
+    <section class="card timer-card">
+      <div class="section-title">
+        <span>⏱</span>
+        <h2>타이머 & 포모도로</h2>
+      </div>
+
+      <div class="timer-mode">
+        <button class="mode-btn active" data-mode="pomodoro">포모도로</button>
+        <button class="mode-btn" data-mode="custom">일반 타이머</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <p class="timer-status" id="timerStatus">공부 시간입니다. 집중해 볼까요?</p>
+
+      <div class="timer-settings">
+        <label>
+          공부 시간
+          <input type="number" id="studyMinutes" min="1" value="25" />
+        </label>
+        <label>
+          짧은 휴식
+          <input type="number" id="shortBreakMinutes" min="1" value="5" />
+        </label>
+        <label>
+          긴 휴식
+          <input type="number" id="longBreakMinutes" min="1" value="15" />
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="startTimerBtn" class="primary-btn">시작</button>
+        <button id="pauseTimerBtn">일시정지</button>
+        <button id="resetTimerBtn">초기화</button>
+      </div>
+
+      <div class="pomodoro-info">
+        <p>완료한 포모도로: <strong id="pomodoroCount">0</strong>회</p>
+        <p>흐름: 공부 → 짧은 휴식 → 4회마다 긴 휴식</p>
+      </div>
+    </section>
+
+    <section class="card memo-card">
+      <div class="section-title">
+        <span>📝</span>
+        <h2>학습 노트 / 마크다운 메모</h2>
+      </div>
+
+      <input type="text" id="memoTitle" placeholder="메모 제목을 입력하세요" />
+      <textarea id="memoContent" placeholder="# 오늘 공부한 내용\n- HTML 구조 복습\n- CSS 레이아웃 정리"></textarea>
+
+      <div class="button-row">
+        <button id="saveMemoBtn" class="primary-btn">메모 저장</button>
+        <button id="clearMemoBtn">입력 지우기</button>
+      </div>
+
+      <h3>마크다운 미리보기</h3>
+      <div id="markdownPreview" class="markdown-preview empty-preview">작성한 내용이 여기에 표시됩니다.</div>
+
+      <h3>저장된 메모</h3>
+      <div id="memoList" class="item-list"></div>
+    </section>
+
+    <section class="card code-card">
+      <div class="section-title">
+        <span>💻</span>
+        <h2>코드 작성 노트</h2>
+      </div>
+
+      <input type="text" id="codeTitle" placeholder="코드 제목을 입력하세요" />
+      <select id="codeLanguage">
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option>
+        <option value="기타">기타</option>
+      </select>
+      <textarea id="codeContent" class="code-editor" placeholder="코드를 입력하세요"></textarea>
+
+      <div class="button-row">
+        <button id="saveCodeBtn" class="primary-btn">코드 저장</button>
+        <button id="clearCodeBtn">입력 지우기</button>
+      </div>
+
+      <h3>저장된 코드</h3>
+      <div id="codeList" class="item-list"></div>
+    </section>
+
+    <section class="card gallery-card">
+      <div class="section-title">
+        <span>🖼</span>
+        <h2>이미지 첨부 갤러리</h2>
+      </div>
+
+      <input type="text" id="imageTitle" placeholder="이미지 제목을 입력하세요" />
+      <label class="file-upload-label" for="imageInput">이미지 선택하기</label>
+      <input type="file" id="imageInput" accept="image/*" />
+      <img id="imagePreview" class="image-preview hidden" alt="이미지 미리보기" />
+
+      <div class="button-row">
+        <button id="saveImageBtn" class="primary-btn">갤러리에 추가</button>
+        <button id="clearImageBtn">선택 취소</button>
+      </div>
+
+      <h3>갤러리</h3>
+      <div id="galleryList" class="gallery-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>🌊 오늘도 시원하게 집중하기! 🍉</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
